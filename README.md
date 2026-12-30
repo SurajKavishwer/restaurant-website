@@ -2,7 +2,7 @@
 
 A responsive restaurant website built with HTML, CSS and JavaScript.
 
-**Live demo:** https://YOUR-USERNAME.github.io/restaurant-website/
+**Live demo:** (https://surajkavishwer.github.io/restaurant-website/)
 
 ## Features
 - Homepage with hero, about and visit information
