@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log in · Saffron & Ember (demo)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth">
+    <main class="auth-card">
+      <a class="logo" href="index.html">Saffron<span>&amp;</span>Ember</a>
+      <h1>Welcome back</h1>
+      <p class="note">
+        Demo login. Don't enter a real password. Nothing is sent or saved.
+      </p>
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="off"
+        />
+        <label for="password">Password</label>
+        <div class="pw">
+          <input
+            id="password"
+            type="password"
+            placeholder="Any 6+ characters"
+            autocomplete="off"
+          /><button type="button" id="toggle">Show</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn big" type="submit">Log in</button>
+      </form>
+      <a href="index.html">← Back to the restaurant</a>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      $("toggle").onclick = () => {
+        const show = $("password").type === "password";
+        $("password").type = show ? "text" : "password";
+        $("toggle").textContent = show ? "Hide" : "Show";
+      };
+      $("loginForm").onsubmit = (e) => {
+        e.preventDefault();
+        const email = $("email").value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(email))
+          return ($("error").textContent = "Enter a valid email address.");
+        if ($("password").value.length < 6)
+          return ($("error").textContent =
+            "Password needs at least 6 characters.");
+        try {
+          localStorage.setItem("se-user", email.split("@")[0]);
+        } catch {}
+        location.href = "index.html";
+      };
+    </script>
+  </body>
+</html>
